@@ -1,17 +1,45 @@
+{# Hereda la estructura general (head/nav/footer, etc.) desde base.html #}
 {% extends "base.html" %}
+
+{# Sobrescribe el bloque 'title' que muestra el título en <title> #}
 {% block title %}Registro{% endblock %}
+
+{# Contenido principal de la página #}
 {% block content %}
   <h1>Registrarse</h1>
+
+  {# Formulario: 
+     - method="post" porque vamos a enviar datos al servidor
+     - novalidate evita que el navegador oculte/mezcle errores con los de Django; 
+       así se muestran los mensajes del form de Django de manera consistente. #}
   <form method="post" novalidate>
+    {# Obligatorio en todo POST: token anti-CSRF para proteger el form #}
     {% csrf_token %}
+
+    {# Errores "globales" del formulario NO asociados a un campo puntual 
+       (ej: password1 y password2 no coinciden, o validaciones cruzadas) #}
     {{ form.non_field_errors }}
+
+    {# Recorremos todos los campos del formulario en el orden definido en Meta.fields #}
     {% for field in form %}
       <div>
-        <label>{{ field.label }}</label>
+        {# Etiqueta accesible para el control (usa el id del input) #}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+        {# Widget HTML del campo (input, select, etc.) con los valores ingresados si hubo error #}
         {{ field }}
+
+        {# Errores específicos de ese campo (ej: "Este email ya está registrado") #}
         {{ field.errors }}
+
+        {# (Opcional) Texto de ayuda si el form lo define
+           Descomentá si lo querés mostrar:
+           {{ field.help_text }} #}
       </div>
     {% endfor %}
+
+    {# Botón de envío: dispara el POST al mismo endpoint #}
     <button type="submit">Crear cuenta</button>
   </form>
 {% endblock %}
+
