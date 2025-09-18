@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <h1>Home (protegido)</h1>
+  <p>Usuario: {{ user.username }} | Email: {{ user.email }}</p>
+  <h3>Permisos (ejemplo)</h3>
+  {% if perms.pagos.add_pago %}
+    <p>Tenés permiso para registrar pagos.</p>
+  {% else %}
+    <p>No contás con permiso para registrar pagos.</p>
+  {% endif %}
+{% endblock %}
